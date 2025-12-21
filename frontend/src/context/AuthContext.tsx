@@ -82,27 +82,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   const login = async (data: LoginRequest) => {
-    try {
-      const response = await authService.login(data);
-      handleAuthSuccess(response);
-      message.success('Giriş başarılı!');
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      message.error(err.response?.data?.message || 'Giriş başarısız!');
-      throw error;
-    }
+    const response = await authService.login(data);
+    handleAuthSuccess(response);
+    message.success('Giriş başarılı!');
+    // Hata durumunda error throw edilir, sayfa seviyesinde Alert ile gösterilir
   };
 
   const register = async (data: RegisterRequest) => {
-    try {
-      const response = await authService.register(data);
-      handleAuthSuccess(response);
-      message.success('Kayıt başarılı!');
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      message.error(err.response?.data?.message || 'Kayıt başarısız!');
-      throw error;
-    }
+    const response = await authService.register(data);
+    handleAuthSuccess(response);
+    message.success('Kayıt başarılı!');
+    // Hata durumunda error throw edilir, sayfa seviyesinde Alert ile gösterilir
   };
 
   const logout = () => {

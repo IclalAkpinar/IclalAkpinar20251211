@@ -29,10 +29,14 @@ api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      // Token geçersiz veya süresi dolmuş
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
+      // Token geçersiz veya süresi dolmuş - sadece temizle, sayfayı yenileme
+      // Sayfa yenileme işlemi AuthContext veya component seviyesinde yapılacak
+      const currentPath = window.location.pathname;
+      if (currentPath !== '/login' && currentPath !== '/register') {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        // Sadece gerekirse navigate edilir, sayfa yenilenmez
+      }
     }
     return Promise.reject(error);
   }
